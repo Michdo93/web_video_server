@@ -44,7 +44,7 @@ boost::shared_ptr<ImageStreamer> MjpegStreamerType::create_streamer(const async_
 std::string MjpegStreamerType::create_viewer(const async_web_server_cpp::HttpRequest &request)
 {
   std::stringstream ss;
-  ss << "<img src=\"/stream?";
+  ss << "<img src=\"stream?";
   ss << request.query;
   ss << "\"></img>";
   return ss.str();

@@ -89,7 +89,7 @@ boost::shared_ptr<ImageStreamer> RosCompressedStreamerType::create_streamer(cons
 std::string RosCompressedStreamerType::create_viewer(const async_web_server_cpp::HttpRequest &request)
 {
   std::stringstream ss;
-  ss << "<img src=\"/stream?";
+  ss << "<img src=\"stream?";
   ss << request.query;
   ss << "\"></img>";
   return ss.str();

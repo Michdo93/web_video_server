@@ -260,6 +260,13 @@ bool WebVideoServer::handle_list_streams(const async_web_server_cpp::HttpRequest
   std::string image_message_type = ros::message_traits::datatype<sensor_msgs::Image>();
   std::string camera_info_message_type = ros::message_traits::datatype<sensor_msgs::CameraInfo>();
 
+  std::string slot_prefix = "";
+  char const* tmp = getenv( "SLOT_PREFIX" );
+
+  if ( tmp != NULL ) {
+      slot_prefix = "/" + std::string(tmp);
+  }
+
   ros::master::V_TopicInfo topics;
   ros::master::getTopics(topics);
   ros::master::V_TopicInfo::iterator it;
@@ -300,12 +307,12 @@ bool WebVideoServer::handle_list_streams(const async_web_server_cpp::HttpRequest
       {
         if (boost::starts_with(*image_topic_itr, base_topic))
         {
-          connection->write("<li><a href=\"/stream_viewer?topic=");
+          connection->write("<li><a href=\"" + slot_prefix + "/stream_viewer?topic=");
           connection->write(*image_topic_itr);
           connection->write("\">");
           connection->write(image_topic_itr->substr(base_topic.size()));
           connection->write("</a> (");
-          connection->write("<a href=\"/snapshot?topic=");
+          connection->write("<a href=\"" + slot_prefix + "/snapshot?topic=");
           connection->write(*image_topic_itr);
           connection->write("\">Snapshot</a>)");
           connection->write("</li>");
@@ -326,12 +333,12 @@ bool WebVideoServer::handle_list_streams(const async_web_server_cpp::HttpRequest
   connection->write("<ul>");
   std::vector<std::string>::iterator image_topic_itr = image_topics.begin();
   for (; image_topic_itr != image_topics.end();) {
-    connection->write("<li><a href=\"/stream_viewer?topic=");
+    connection->write("<li><a href=\"" + slot_prefix + "/stream_viewer?topic=");
     connection->write(*image_topic_itr);
     connection->write("\">");
     connection->write(*image_topic_itr);
     connection->write("</a> (");
-    connection->write("<a href=\"/snapshot?topic=");
+    connection->write("<a href=\"" + slot_prefix + "/snapshot?topic=");
     connection->write(*image_topic_itr);
     connection->write("\">Snapshot</a>)");
     connection->write("</li>");

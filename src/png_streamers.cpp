@@ -44,7 +44,7 @@ boost::shared_ptr<ImageStreamer> PngStreamerType::create_streamer(const async_we
 std::string PngStreamerType::create_viewer(const async_web_server_cpp::HttpRequest &request)
 {
   std::stringstream ss;
-  ss << "<img src=\"/stream?";
+  ss << "<img src=\"stream?";
   ss << request.query;
   ss << "\"></img>";
   return ss.str();
